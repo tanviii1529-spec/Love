@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just for You 💕</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fbc2eb, #a18cd1);
+    color: #fff;
+    text-align: center;
+    padding: 50px;
+  }
+  .quiz-box {
+    background: rgba(255,255,255,0.2);
+    padding: 30px;
+    border-radius: 20px;
+    display: inline-block;
+    width: 300px;
+  }
+  button {
+    background: #fff;
+    border: none;
+    color: #a64ac9;
+    font-size: 1.1em;
+    padding: 10px 25px;
+    border-radius: 25px;
+    margin: 10px;
+    cursor: pointer;
+  }
+  button:hover { 
+    background: #a64ac9; 
+    color: #fff; 
+    transform: scale(1.1);
+  }
+  #result {
+    font-size: 1.4em; 
+    margin-top: 30px; 
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>Tanvi says… 💕</h1>
+<p>I'm sorry Sumeet… I love you Sumeet ❤️</p>
+
+<div class="quiz-box">
+  <div class="question" id="question">Will you forgive me, Sumeet? 🥺</div>
+  <div>
+    <button onclick="nextQuestion('yes')">Yes</button>
+    <button onclick="nextQuestion('no')">No</button>
+  </div>
+</div>
+
+<div id="result"></div>
+
+<script>
+// Example questions
+const questions = [
+  "Will you forgive me, Sumeet? 🥺",
+  "Do you still love me? ❤️",
+  "Will you marry me? 💍",
+  "Can we start over, my love? 💫"
+];
+let index = 0;
+
+function nextQuestion(ans) {
+  if(ans === 'no') {
+    document.querySelector('.quiz-box').style.display = "none";
+    document.getElementById('result').innerHTML = "Oh… okay 😢 Maybe later.";
+    document.getElementById('result').style.display = "block";
+    return;
+  }
+  index++;
+  if(index < questions.length){
+    document.getElementById('question').innerText = questions[index];
+  } else {
+    document.querySelector('.quiz-box').style.display = "none";
+    document.getElementById('result').innerHTML = "That’s all 💫 Thank you, Sumeet 💕";
+    document.getElementById('result').style.display = "block";
+  }
+}
+</script>
+
+</body>
+</html>
++
